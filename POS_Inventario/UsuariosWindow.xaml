@@ -1,0 +1,49 @@
+﻿<Window x:Class="POS_Inventario.UsuariosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión de Usuarios" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F6FA">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" Margin="15" Padding="15" BorderBrush="#E1E1E1" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Nuevo Usuario" FontSize="20" FontWeight="Bold" Foreground="#2F3640" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Nombre Completo:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox Name="txtNombre" Height="30" Padding="5,0" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Usuario (Para hacer Login):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox Name="txtUsuario" Height="30" Padding="5,0" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Contraseña:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox Name="txtContrasena" Height="30" Padding="5,0" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Rol:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <ComboBox Name="cmbRol" Height="30" Padding="5,0" Margin="0,0,0,25">
+                    <ComboBoxItem Content="Admin" IsSelected="True"/>
+                    <ComboBoxItem Content="Cajero"/>
+                </ComboBox>
+
+                <Button Name="btnGuardar" Content="Guardar Usuario" Height="40" Background="#4CD137" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="btnGuardar_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="White" Margin="0,15,15,15" Padding="15" BorderBrush="#E1E1E1" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Usuarios Registrados" FontSize="20" FontWeight="Bold" Foreground="#2F3640" Margin="0,0,0,15"/>
+
+                <DataGrid Name="dgUsuarios" Grid.Row="1" AutoGenerateColumns="True" CanUserAddRows="False" IsReadOnly="True" 
+                          Background="White" RowBackground="#FDFDFD" AlternatingRowBackground="#F0F0F0" HeadersVisibility="Column" 
+                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E1E1E1" BorderThickness="1"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

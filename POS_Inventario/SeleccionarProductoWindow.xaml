@@ -1,0 +1,30 @@
+﻿<Window x:Class="POS_Inventario.SeleccionarProductoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Seleccionar Producto" Height="350" Width="500" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="#F5F6FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2F3640" Padding="10">
+            <TextBlock Text="Se encontraron varios productos similares. Elige uno:" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+        </Border>
+
+        <ListBox Name="lstProductos" Grid.Row="1" Margin="10" DisplayMemberPath="NombreCompleto" MouseDoubleClick="lstProductos_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="10"/>
+                    <Setter Property="FontSize" Value="14"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <Button Name="btnCancelar" Content="Cancelar" Width="100" Height="30" Margin="0,0,10,0" Click="btnCancelar_Click"/>
+            <Button Name="btnSeleccionar" Content="Seleccionar" Width="120" Height="30" Background="#00A8FF" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="btnSeleccionar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

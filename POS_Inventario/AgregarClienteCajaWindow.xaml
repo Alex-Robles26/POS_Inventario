@@ -1,0 +1,29 @@
+﻿<Window x:Class="POS_Inventario.AgregarClienteCajaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registro Rápido" Height="350" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Border Background="#F5F6FA" Padding="20">
+        <StackPanel>
+            <TextBlock Text="Agregar Cliente" FontSize="20" FontWeight="Bold" Foreground="#2F3640" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Nombre Completo:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Name="txtNombre" Height="30" Margin="0,0,0,15" VerticalContentAlignment="Center" Padding="5,0"/>
+
+            <TextBlock Text="Cédula o RNC:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Name="txtCedula" Height="30" Margin="0,0,0,15" VerticalContentAlignment="Center" Padding="5,0" MaxLength="13" TextChanged="txtCedula_TextChanged"/>
+
+            <TextBlock Text="Teléfono (Opcional):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Name="txtTelefono" Height="30" Margin="0,0,0,20" VerticalContentAlignment="Center" Padding="5,0"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Name="btnCancelar" Grid.Column="0" Content="Cancelar" Height="35" Background="#E84118" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="btnCancelar_Click"/>
+                <Button Name="btnGuardar" Grid.Column="2" Content="Guardar" Height="35" Background="#4CD137" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="btnGuardar_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
